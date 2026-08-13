@@ -33,6 +33,7 @@ class EventCard extends StatelessWidget {
     final period = hour >= 12 ? 'PM' : 'AM';
     final displayHour = hour % 12 == 0 ? 12 : hour % 12;
     final timeLabel = '$displayHour:$minute $period';
+    bool _isHovered = false;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -65,13 +66,6 @@ class EventCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Text(
-                timeLabel,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Color.fromARGB(180, 70, 40, 20),
-                ),
-              ),
               Text(
                 timeLabel,
                 style: const TextStyle(
@@ -134,13 +128,20 @@ class EventCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Text(
-                '${event.attendees.length} attending',
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Color.fromARGB(150, 70, 40, 20),
-                ),
+            
+              MouseRegion(
+                onEnter: (_) => _isHovered = true,
+                onExit: (_) => _isHovered = false,  
+                child:
+                  Text('${event.attendees.length} attending',
+                    style: const TextStyle(
+                    fontSize: 12,
+                    color: Color.fromARGB(150, 70, 40, 20),
+                 ),
+               ),
               ),
+
+
               const SizedBox(width: 8),
               GestureDetector(
                 onTap: () {
